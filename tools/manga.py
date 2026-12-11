@@ -112,6 +112,27 @@ def draw_screen(size: tuple[int, int], panel: dict) -> Image.Image:
         y = sy0 + bar + 30 + r * (sy1 - sy0 - bar - 50) / rows
         ln = 0.55 + 0.35 * ((r * 37) % 10) / 10
         d.rounded_rectangle((sx0 + 34, y, sx0 + 34 + (sx1 - sx0 - 80) * ln, y + 16), radius=8, fill=(160, 172, 190))
+    if panel.get("blank"):
+        # 中身が消えた画面（2026-12-11 EP004）: 行を白で塗りつぶす
+        d.rectangle((sx0 + 4, sy0 + bar + 4, sx1 - 4, sy1 - 4), fill=PAPER)
+    if panel.get("dialog"):
+        # 「保存しますか？」のような確認の小窓（2026-12-11 EP004）
+        dg = panel["dialog"]
+        bw, bh = (sx1 - sx0) * 0.78, (sy1 - sy0) * 0.56
+        bx0, by0 = (sx0 + sx1 - bw) / 2, (sy0 + sy1 - bh) / 2 + bar / 2
+        d.rounded_rectangle((bx0, by0, bx0 + bw, by0 + bh), radius=14, fill=PAPER, outline=INK, width=5)
+        f = ny.font(int(bh * 0.17))
+        d.text((bx0 + bw / 2, by0 + bh * 0.3), dg.get("text", ""), font=f, fill=INK, anchor="mm")
+        btns = dg.get("buttons", [])
+        fb = ny.font(int(bh * 0.11))
+        for i, label in enumerate(btns):
+            cw = bw / max(1, len(btns))
+            cx0 = bx0 + cw * i + cw * 0.08
+            box = (cx0, by0 + bh * 0.58, cx0 + cw * 0.84, by0 + bh * 0.86)
+            hit = dg.get("hit") == i
+            d.rounded_rectangle(box, radius=10, fill=(255, 228, 228) if hit else (228, 236, 248),
+                                outline=(220, 40, 40) if hit else INK, width=6 if hit else 3)
+            d.text(((box[0] + box[2]) / 2, (box[1] + box[3]) / 2), label, font=fb, fill=INK, anchor="mm")
     if panel.get("scroll"):
         for k in range(14):
             x = sx0 + 20 + k * (sx1 - sx0 - 40) / 13

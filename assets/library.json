@@ -575,6 +575,24 @@
       "driveId": "1w5wPll52eYidcvgFKaY9Y_hQ-FOhMOuH",
       "driveName": "00_受付（Gemini 法人・2026-11-20 合格）",
       "note": "机のマウスを小さく左右に動かす（IMG_06）。絵づくり台帳（Gemini）で合格"
+    },
+    {
+      "id": "SH_POSE_HEAD_HOLD",
+      "character": "shacho",
+      "expression": "troubled",
+      "framing": "bust",
+      "bg": "office",
+      "driveId": "1-yX_prA_OHCzJJ3wOYT4KoNR7aGfygzR",
+      "driveName": "W30_SH_POSE_HEAD_HOLD.png"
+    },
+    {
+      "id": "SH_POSE_KEY_PRESS",
+      "character": "shacho",
+      "expression": "serious",
+      "framing": "bust",
+      "bg": "office",
+      "driveId": "1FtjxwHunW1VSj2jSYzMTob0pHvaMVhP-",
+      "driveName": "W31_SH_POSE_KEY_PRESS.png"
     }
   ],
   "unreviewed": [
