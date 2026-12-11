@@ -1,0 +1,68 @@
+{
+  "id": "EP004",
+  "title": "社長、請求書が消える",
+  "story": "ネタ帳 Lv4「保存の概念がない」（ChatGPT学習ログ 2025-08 4回目）＋旧案「恐怖の請求書」",
+  "funnelStage": 1,
+  "style": "monologue",
+  "background": "BG_OFFICE_WIDE",
+  "turn": "fade",
+  "appeal": {
+    "shacho": "どんくさいが憎めない",
+    "nyasan": "表はやさしいのに、心の声は辛口。そのギャップがいい"
+  },
+  "setup": {
+    "thread": "estimate-past",
+    "how": "画面が真っ白になった瞬間、社長の心の声「…また、か」だけ。何が「また」なのかは説明しない。"
+  },
+  "scenes": [
+    {"speaker": "shacho", "type": "monologue", "expression": "confident", "line": "請求書、できた。",
+     "panels": [
+      {"asset": "SH_EXP_CONFIDENT", "crop": "bust", "h": 1.1, "seconds": 2.4, "caption": "金曜、夕方5時。", "captionAt": "tr", "text": "請求書、できた。"}
+     ]},
+    {"speaker": "shacho", "type": "line", "expression": "default", "line": "（画のみ）保存しますか？に「保存しない」",
+     "panels": [
+      {"asset": "@screen", "crop": null, "monologue": false, "seconds": 1.8, "dialog": {"text": "保存しますか？", "buttons": ["保存", "保存しない", "キャンセル"], "hit": 1}, "sfx": {"text": "ポチッ", "at": [0.85, 0.75], "size": 80}}
+     ]},
+    {"speaker": "shacho", "type": "line", "expression": "panic", "pose": "pc", "line": "き、消えたーっ！",
+     "panels": [
+      {"asset": "@screen", "crop": null, "monologue": false, "seconds": 1.2, "blank": true, "sfx": {"text": "シーン…", "at": [0.5, 0.55], "size": 72}},
+      {"asset": "SH_EXP_PANIC", "crop": "face", "h": 1.2, "fx": ["lines", "shake", "shout"], "seconds": 2.6, "text": "き、\n消えたーっ！", "at": [0.2, 0.3], "to": [0.45, 0.5]}
+     ]},
+    {"speaker": "nyasan", "type": "monologue", "expression": "worry", "line": "「保存しない」、押しましたね…",
+     "panels": [
+      {"asset": "NY_EXP_WORRY", "crop": "face", "h": 1.0, "seconds": 2.2, "text": "「保存しない」、押しましたね…"}
+     ]},
+    {"speaker": "shacho", "type": "monologue", "expression": "troubled", "line": "…また、か",
+     "panels": [
+      {"asset": "SH_EXP_TROUBLED", "crop": "bust", "h": 1.0, "seconds": 2.4, "text": "…また、か",
+       "need": {"id": "SH_POSE_HEAD_HOLD", "character": "shacho", "refs": ["SH_MASTER_2D"], "crop": "bust", "desc": "事務所の自分の机に座り、両手で頭を抱えてうなだれる社長。机の上にパソコンと、手書きの紙の見積書が1枚。困り眉、汗1粒。"}}
+     ]},
+    {"speaker": "nyasan", "type": "line", "expression": "default", "pose": "point", "line": "Ctrl＋S、これだけです",
+     "panels": [
+      {"asset": "NY_POSE_EXPLAIN_POINT", "crop": "bust", "h": 1.1, "seconds": 2.6, "text": "Ctrl＋S、\nこれだけです", "at": [0.22, 0.3], "to": [0.45, 0.4]}
+     ]},
+    {"speaker": "shacho", "type": "monologue", "expression": "serious", "line": "打ち直しだ。今度こそ",
+     "panels": [
+      {"asset": "SH_POSE_PC_CONFUSED", "crop": "full", "h": 1.0, "seconds": 2.2, "text": "打ち直しだ。今度こそ", "sfx": {"text": "カタ…カタ…", "at": [0.2, 0.5], "size": 72},
+       "need": {"id": "SH_POSE_KEY_PRESS", "character": "shacho", "refs": ["SH_MASTER_2D", "SH_POSE_PC_CONFUSED"], "crop": [0.0, 0.02, 1.0, 0.98], "desc": "机のパソコンに向かい、左手の指2本でキーボードのキーを2つ、慎重に押さえる社長。真剣な顔、口を結ぶ。"}}
+     ]},
+    {"speaker": "shacho", "type": "line", "expression": "proud", "line": "（画のみ）1文字打つたびにカチッ",
+     "panels": [
+      {"asset": "SH_EXP_PROUD", "crop": "bust", "h": 1.2, "fx": ["flash"], "seconds": 2.8, "sfx": {"text": "カチッ カチッ カチッ", "at": [0.85, 0.6], "size": 72, "color": [200, 120, 0]}, "flow": {"from": "SH_EXP_THINKING", "motion": "His thoughtful face lights up into a proud, confident smile."}}
+     ]},
+    {"speaker": "nyasan", "type": "monologue", "expression": "exasperated", "line": "一文字ごとじゃなくても…",
+     "panels": [
+      {"asset": "NY_POSE_EXASPERATED", "crop": "face", "h": 1.0, "seconds": 2.0, "text": "一文字ごとじゃなくても…"}
+     ]},
+    {"speaker": "nyasan", "type": "monologue", "expression": "cheer", "line": "迷ったら、Ctrl＋S。消える前に押せば大丈夫です",
+     "panels": [
+      {"asset": "NY_POSE_TEA", "crop": "full", "h": 1.2, "fx": ["light"], "seconds": 3.0, "text": "迷ったら、Ctrl＋S。\n消える前に押せば大丈夫です", "solo": true}
+     ]}
+  ],
+  "endCard": {"seconds": 2.5, "message": "ゆっくり、いっしょに。", "cta": "チャンネル登録で、社長の成長を見守ってください"},
+  "upload": {
+    "title": "社長、請求書が消える【DX事務所のにゃーさん】",
+    "description": "「保存しますか？」に、迷わず「保存しない」。\nコツは Ctrl＋S。消える前に、ひと押し。",
+    "hashtags": ["#Shorts", "#DX", "#中小企業", "#パソコン初心者"]
+  }
+}
